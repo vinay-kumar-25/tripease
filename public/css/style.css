@@ -1,0 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Dark Glass System Design Tokens */
+  --te-bg-dark: #09090b;
+  --te-card-glass: rgba(255, 255, 255, 0.04);
+  --te-card-hover: rgba(255, 255, 255, 0.07);
+  
+  --te-border-glass: rgba(255, 255, 255, 0.08);
+  --te-border-hover: rgba(255, 255, 255, 0.2);
+  
+  --te-text-main: #f4f4f5;
+  --te-text-muted: #a1a1aa;
+  --te-text-subtle: #71717a;
+  
+  --te-neon-emerald: #10b981;
+  --te-neon-glow: rgba(16, 185, 129, 0.25);
+  
+  --te-blur-glass: blur(16px);
+  --te-shadow-dark: 0 16px 40px rgba(0, 0, 0, 0.4);
+  --te-transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  min-width: 320px;
+  background-color: var(--te-bg-dark);
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  padding-top: 86px;
+  display: flex;
+  flex-direction: column;
+  color: var(--te-text-main);
+  background-color: var(--te-bg-dark);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Glassmorphic Review Card */
+.review_card {
+  padding: 1.25rem;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--te-border-glass);
+  border-radius: 16px;
+  background: var(--te-card-glass);
+  backdrop-filter: var(--te-blur-glass);
+  -webkit-backdrop-filter: var(--te-blur-glass);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: var(--te-transition-smooth);
+}
+
+.review_card:hover {
+  transform: translateY(-2px);
+  background: var(--te-card-hover);
+  border-color: var(--te-border-hover);
+  box-shadow: 0 12px 30px -8px var(--te-neon-glow);
+}
+
+.site-footer {
+  margin-top: auto;
+}

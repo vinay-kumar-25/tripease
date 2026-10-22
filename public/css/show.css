@@ -1,0 +1,164 @@
+/* Glassmorphic Dark Detail Page Container */
+.container {
+  width: min(700px, calc(100% - 2rem));
+  max-width: 700px;
+  min-width: 300px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  color: #f4f4f5;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 2rem auto;
+}
+
+/* Glass Detail Card */
+.listing-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  width: 100%;
+}
+
+.listing-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Card Content Body */
+.card-body {
+  padding: 2rem;
+}
+
+.card-body h2 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #f4f4f5;
+  letter-spacing: -0.02em;
+}
+
+.location {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.desp {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #d4d4d8;
+  margin-bottom: 1.25rem;
+}
+
+.price {
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: #10b981; /* Electric Emerald Accent */
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+  margin-bottom: 1.75rem;
+}
+
+/* Action Controls */
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.actions .btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.7rem 1.6rem;
+  border-radius: 99px;
+  color: #f4f4f5;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.actions .btn:hover {
+  background: #10b981;
+  color: #000000;
+  border-color: #10b981;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Form Action Overrides (e.g., Delete Action) */
+.actions form {
+  margin: 0;
+}
+
+.actions form .btn {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.25);
+  color: #f87171;
+}
+
+.actions form .btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+}
+
+/* Review / Comment Box Overrides */
+.container > div[style] {
+  padding: 1.8rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.container > div[style] form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.container > div[style] textarea {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #f4f4f5;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  resize: vertical;
+}
+
+.container > div[style] textarea::placeholder {
+  color: #71717a;
+}
+
+.container > div[style] textarea:focus {
+  border-color: #10b981;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .listing-card img {
+    height: 240px;
+  }
+
+  .card-body h2 {
+    font-size: 1.6rem;
+  }
+}

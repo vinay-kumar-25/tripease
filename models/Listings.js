@@ -1,0 +1,31 @@
+//making the module 
+import mongoose from "mongoose";
+import { Schema } from "mongoose";
+import Review from "./Reviews.js";
+const ListSchema = new mongoose.Schema({
+    title:{
+        type:String,
+        required:true,
+    },
+    desp:{
+        type:String
+    },
+    image:String,
+    price:Number,
+    Location:String,
+    Country:String,
+    reviews:[
+       { type:Schema.Types.ObjectId,
+        ref:"Review"
+       }
+    ],
+})
+
+ListSchema.post("findOneAndDelete",(doc)=>{
+    Review.deleteMany({_id: { $in: doc.reviews }}).then(res=>{console.log("Sare review delete kr diye");
+    })
+})
+
+const Listing = mongoose.model("Listing",ListSchema);
+
+export default Listing;

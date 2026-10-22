@@ -1,0 +1,98 @@
+/* Glassmorphic Dark Navbar */
+.navbar {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem clamp(1rem, 4vw, 4rem);
+  background: rgba(18, 19, 24, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  position: fixed !important;
+  top: 0 !important;
+  z-index: 1000;
+}
+
+/* Brand Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo span {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f4f4f5;
+}
+
+.logo img {
+  height: 2rem;
+  width: auto;
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.3));
+}
+
+/* Navigation Actions */
+.menu {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.6rem 1.2rem;
+  border-radius: 99px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #f4f4f5;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn i {
+  font-size: 1rem;
+  color: #10b981; /* Electric Emerald */
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover {
+  background: #10b981;
+  color: #000000;
+  border-color: #10b981;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn:hover i {
+  color: #000000;
+  transform: scale(1.1);
+}
+
+/* Responsive Tweaks */
+@media (max-width: 560px) {
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+
+  .logo span {
+    font-size: 1.3rem;
+  }
+
+  .menu {
+    gap: 0.4rem;
+  }
+
+  .menu .btn {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.825rem;
+  }
+}

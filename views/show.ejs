@@ -1,0 +1,65 @@
+<% layout("layouts/boilerplate") -%> <% block('head').append(`
+<link rel="stylesheet" href="/css/show.css" />
+`) -%> <%- include('partials/navbar') %> <% let listing = result %>
+<div class="container">
+  <h2><%= listing.title %></h2>
+  <div class="listing-card">
+    <img
+      src="<%= listing.image || 'https://via.placeholder.com/800x450?text=No+Image' %>"
+      alt="<%= listing.title %>"
+    />
+    <div class="card-body">
+      <p class="location"><%= listing.Location %>, <%= listing.Country %></p>
+      <p class="desp"><%= listing.desp %></p>
+      <p class="price">₹<%= listing.price.toLocaleString("en-IN") %>/night</p>
+      <div class="actions">
+        <a href="/listings/<%= listing._id %>/edit" class="btn">Edit </a>
+        <form action="/listings/<%=listing._id%>?_method=delete" method="post">
+          <button class="btn">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div style="border: 1px dashed red; padding: 10px">
+    <form action="/listing/<%=listing._id%>/review" method="POST">
+      <label for="rating">Rating</label>
+      <input
+        id="rating"
+        name="review[rating]"
+        type="range"
+        min="1"
+        max="5"
+        required
+      />
+
+      <br /><br />
+
+      <label for="review">Review</label>
+      <textarea
+        id="comment"
+        rows="5"
+        cols="50"
+        name="review[comment]"
+        required
+      ></textarea>
+
+      <br /><br />
+
+      <button class="btn" type="submit">Submit</button>
+    </form>
+  </div>
+
+  <div>
+    <h2>Reviews</h2>
+    <% for(let i in listing.reviews){ %>
+      <div class="review_card" >
+       <p> <%=listing.reviews[i].rating%></p>
+       <p> <%=listing.reviews[i].comment%></p>
+       <p> <%=listing.reviews[i].createdAt%></p>
+        <form action="/listing/<%=listing._id%>/review/<%=listing.reviews[i]._id%>?_method=DELETE" method="POST"><button class="btn" type="submit">Delete</button></form>
+      </div>
+    <br />
+    <%}%>
+  </div>
+</div>

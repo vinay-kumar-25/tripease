@@ -1,0 +1,25 @@
+<% layout("layouts/boilerplate") -%>
+  <% block('head').append(`
+  <link rel="stylesheet" href="/css/main.css">
+  `) -%>
+<%- include('partials/navbar') %>
+     <div class="container">
+    <div class="grid">
+      <% for(const listing of all) { %>
+        <div class="card">
+            <img src="<%= listing.image && listing.image.trim() !== '' ? listing.image : 'https://imgs.search.brave.com/-pqqSlI0y9JzeCkPNg-iA78Qnoj7WRN5BHrhS9-_9yo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTU3/MTkwMTk0L3Bob3Rv/L2Rvcm1lci13aW5k/b3dzLmpwZz9zPTYx/Mng2MTImdz0wJms9/MjAmYz0xXzhJa2Jj/N3Z6VU9XMEptM2NZ/UjExQURmVEhYbWJs/eEVrblpRLURSaVU4/PQ' %>" 
+            alt="<%= listing.title %>">
+            <div class="lower">
+            <div class="card-body">
+              <h3><%= listing.title %></h3>
+            <p class="location"><%= listing.Location %>, <%= listing.Country %></p>
+            <p class="price">₹<span><%= listing.price.toLocaleString("en-IN") %></span> / night</p>
+            <div><%=listing.reviews.length%> Reviews</div>
+          </div><a href="/listings/<%=listing.id%>"><button class="arowbtn">></button></a></div>
+        </div>
+      <% } %> 
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>
+
