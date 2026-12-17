@@ -1,6 +1,6 @@
 <% layout("layouts/boilerplate") -%> <% block('head').append(`
 <link rel="stylesheet" href="/css/show.css" />
-`) -%> <%- include('partials/navbar') %> <% let listing = result %>
+`) -%> <% let listing = result %>
 <div class="container">
   <h2><%= listing.title %></h2>
   <div class="listing-card">
@@ -12,26 +12,50 @@
       <p class="location"><%= listing.Location %>, <%= listing.Country %></p>
       <p class="desp"><%= listing.desp %></p>
       <p class="price">₹<%= listing.price.toLocaleString("en-IN") %>/night</p>
+      <p class="owner">Owned by <%=listing.owner.username %></p>
+
+      <% if (currUser && listing.owner.equals(currUser.id)){ %>
       <div class="actions">
         <a href="/listings/<%= listing._id %>/edit" class="btn">Edit </a>
         <form action="/listings/<%=listing._id%>?_method=delete" method="post">
           <button class="btn">Delete</button>
         </form>
       </div>
+      <%}%>
     </div>
   </div>
-
+  <% if (currUser){ %>
   <div style="border: 1px dashed red; padding: 10px">
     <form action="/listing/<%=listing._id%>/review" method="POST">
-      <label for="rating">Rating</label>
-      <input
-        id="rating"
-        name="review[rating]"
-        type="range"
-        min="1"
-        max="5"
-        required
-      />
+      <fieldset class="starability-basic">
+        <legend>Rating</legend>
+        <input
+          type="radio"
+          id="no-rate"
+          class="input-no-rate"
+          name="review[rating]"
+          value="0"
+          checked
+          aria-label="No rating."
+        />
+
+        <input type="radio" id="rate1" name="review[rating]" value="1" />
+        <label for="rate1">1 star.</label>
+
+        <input type="radio" id="rate2" name="review[rating]" value="2" />
+        <label for="rate2">2 stars.</label>
+
+        <input type="radio" id="rate3" name="review[rating]" value="3" />
+        <label for="rate3">3 stars.</label>
+
+        <input type="radio" id="rate4" name="review[rating]" value="4" />
+        <label for="rate4">4 stars.</label>
+
+        <input type="radio" id="rate5" name="review[rating]" value="5" />
+        <label for="rate5">5 stars.</label>
+
+        <span class="starability-focus-ring"></span>
+      </fieldset>
 
       <br /><br />
 
@@ -50,15 +74,32 @@
     </form>
   </div>
 
+  <% } %>
+
   <div>
     <h2>Reviews</h2>
     <% for(let i in listing.reviews){ %>
-      <div class="review_card" >
-       <p> <%=listing.reviews[i].rating%></p>
-       <p> <%=listing.reviews[i].comment%></p>
-       <p> <%=listing.reviews[i].createdAt%></p>
-        <form action="/listing/<%=listing._id%>/review/<%=listing.reviews[i]._id%>?_method=DELETE" method="POST"><button class="btn" type="submit">Delete</button></form>
-      </div>
+    <div class="review_card">
+      <p style="color: palegreen"><%=( listing.reviews[i].author.username)%></p>
+      <p class="starability-result" data-rating=<%=listing.reviews[i].rating%>>Rating</p>
+      <p><%=listing.reviews[i].comment%></p>
+      <p>
+  <%= listing.reviews[i].createdAt.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true
+  }) %>
+</p>
+      <form
+        action="/listing/<%=listing._id%>/review/<%=listing.reviews[i]._id%>?_method=DELETE"
+        method="POST"
+      >
+        <button class="btn" type="submit">Delete</button>
+      </form>
+    </div>
     <br />
     <%}%>
   </div>

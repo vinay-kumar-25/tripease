@@ -1,6 +1,4 @@
-<% block('head').append(` 
-  <link rel="stylesheet" href="/css/nav.css">
-    `)%>
+
 <div class="navbar">
   <!-- Brand Name -->
   <div class="logo">
@@ -16,5 +14,18 @@
     <a href="/listings/new" class="btn">
       <i class="fas fa-plus-circle"></i> Add New
     </a>
+ <% if (!currUser) {%>
+    <a href="/users/signUp" class="btn">
+      <i class="fas fa-plus-circle"></i> New SignUp
+    </a>
+    <a href="/users/login" class="btn">
+         Login
+    </a>
+  <% } %>
+  <% if (currUser ){%>
+    <a href="/users/logout" class="btn">
+      Logout
+    </a>
+    <% } %>
   </div>
 </div>

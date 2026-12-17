@@ -1,0 +1,15 @@
+<% if (success && success.length > 0) { %>
+    <div style="display:flex;justify-content: space-between; background-color: green; color: white; padding: 10px; border-radius: 5px;">
+        <%= success %> 
+        <button style="color: black;">Hide</button>
+    </div>
+<% } %>
+<% if (error && error.length > 0) { %>
+    <div style="display:flex;justify-content: space-between; background-color: red; color: white; padding: 10px; border-radius: 5px;">
+        <%= error %> 
+        <button style="color: black;">Hide</button>
+    </div>
+<% } %>
+
+
+

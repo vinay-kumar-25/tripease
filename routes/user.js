@@ -1,30 +1,27 @@
-import express from "express"
-const router  = express.Router({mergeParams:true});
+import express from "express";
 import wrapAsync from "../utils/wrapAsync.js";
-import Listing from "../models/Listings.js";
-import {listingSchema,reviewValidator} from "../validatorJoi.js";
-import ExpressError from "../utils/ExpressError.js";
-import User from "../models/User.js";
+import passport from "passport";
+import { saveRedirectUrl } from "../middleware.js";
+import userController from "../Controllers/user.js";
+
+const router = express.Router();
 
 
-router.post("/signUp",wrapAsync(async(req,res)=>{
-  console.log("SignUp request");
-  const {username , email, password} = req.body;
-  const newUser = new User({
-    email:email,
-    username:username,
-    password:password
-  })
+router.route("/signUp")
+.get(userController.renderSignUpForm)//render signup form
+.post(wrapAsync(userController.signUp))//handle signup
 
-  let result = await User.register(newUser,"helloworld")
-  req.flash("success","your Registration is successful")
-  res.redirect("/listings");
-}))
+router.route("/login")
+.get(userController.renderLoginForm)
+.post(saveRedirectUrl,
+  //ye passport session ko reset kr deta hai to isse pehle locals me save krna hoga isko
+  passport.authenticate("local", {
+    failureRedirect: "/users/login",
+    failureFlash: true,
+  }),
+  wrapAsync(userController.login)
+);
 
-router.get("/signUp",(req,res)=>{
-  console.log("signUp form request");
-  res.render("signUp.ejs",{title:"TripEase"})
-  
-})
+router.get("/logout", userController.loguout);
 
 export default router;

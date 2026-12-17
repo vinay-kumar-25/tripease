@@ -1,5 +1,5 @@
 
-const listings = [
+let listings = [
   {
     title: 'Royal Haveli',
     desp: 'Traditional haveli with Rajasthani architecture and antique interiors.',
@@ -107,7 +107,7 @@ async function main() {
 main().then(() => { console.log("connected to DATABASE successfully") }).catch((err) => { console.log(err) });
 
 import Listing from "./models/Listings.js";
-
+listings = listings.map(obj=>({...obj,owner:"6addb5b33423d1cb92069f24"}))
 Listing.insertMany(listings).then((res) => {
     console.log(res)
 }).catch(err => { console.log(err) }

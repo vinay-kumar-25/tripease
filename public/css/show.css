@@ -65,6 +65,12 @@
   margin-bottom: 1.75rem;
 }
 
+.owner{
+  font-weight:400;
+  color:peru;
+  
+}
+
 /* Action Controls */
 .actions {
   display: flex;

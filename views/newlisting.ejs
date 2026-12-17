@@ -1,11 +1,11 @@
 <% layout("layouts/boilerplate") -%> <% block('head').append(`
 <link rel="stylesheet" href="/css/new.css" />
-`) -%> <%- include('partials/navbar') %>
+`) -%> 
 
 <div class="container">
   <!-- Right Side Form -->
   <div class="edit-form">
-    <h3>Add Listing</h3>
+    <h3>Add New Listing</h3>
 
     <form method="POST" action="/listings/new" class="form-TripEase">
       <div class="form-group">
@@ -49,4 +49,3 @@
   </div>
 </div>
 
-<%- include('partials/footer')%>

@@ -1,5 +1,6 @@
 //making the module 
-import mongoose from "mongoose";
+import mongoose, { Schema } from "mongoose";
+import User from "../models/User.js";
 
 const ReviewSchema = new mongoose.Schema({
     comment:{
@@ -15,6 +16,10 @@ const ReviewSchema = new mongoose.Schema({
     createdAt:{
         type:Date,
         default:Date.now()
+    },
+    author:{
+        type:Schema.Types.ObjectId,
+        ref:"User"
     }
 })
 
