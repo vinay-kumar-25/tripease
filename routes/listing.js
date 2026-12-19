@@ -3,6 +3,9 @@ const router = express.Router({ mergeParams: true });
 import wrapAsync from "../utils/wrapAsync.js";
 import { isLoggedIn, isOwner, validateListing } from "../middleware.js";
 import listingControllers from "../Controllers/listing.js";
+import multer from "multer";
+import storage from "./cloudConfig.js";
+const upload = multer({storage})
 
 // listing main page
 router.get("/", wrapAsync(listingControllers.index));
@@ -10,7 +13,7 @@ router.get("/", wrapAsync(listingControllers.index));
 router
   .route("/new")
   .get(isLoggedIn, listingControllers.renderNewForm) // create new listing handle
-  .post(isLoggedIn, validateListing, wrapAsync(listingControllers.addNewListing)); // add the new listing info from form
+  .post(isLoggedIn,upload.single('image'), wrapAsync(listingControllers.addNewListing)); // add the new listing info from form
 
 router
   .route("/:id")

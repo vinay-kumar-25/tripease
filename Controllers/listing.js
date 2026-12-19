@@ -42,9 +42,13 @@ const renderEditForm = async (req, res) => {
 };
 
 const addNewListing = async (req, res, next) => {
-  console.log("post request aayi hai");
+  console.log("request to create new listing");
   const listing = { ...req.body, owner: req.user.id };
-  console.log(listing);
+  
+  console.log("image = ",req.file);
+  console.log("url of uploaded file = ",req.file.path);
+  console.log("filename of uploaded file = ",req.file.filename);
+  
   await Listing.insertOne(listing);
   req.flash("success", "Listing added Successfully");
   res.redirect("/listings");

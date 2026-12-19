@@ -79,10 +79,11 @@ app.listen(port, () => {
 });
 
 app.use((req, res, next) => {
+  console.log("----------------------------")
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
+  console.log("originalUrl = " ,req.originalUrl)
   res.locals.currUser = req.user;
-  console.log(req.originalUrl)
   
   next();
 });
