@@ -99,25 +99,7 @@ textarea {
   justify-content: flex-end;
 }
 
-.btn {
-  padding: 12px 24px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  background-color: #10b981;
-  color: #000000;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
-}
 
-.btn:hover {
-  background-color: #f4f4f5;
-  color: #000000;
-  box-shadow: 0 0 22px rgba(255, 255, 255, 0.35);
-  transform: translateY(-1px);
-}
 
 /* Responsive Design */
 @media (max-width: 992px) {

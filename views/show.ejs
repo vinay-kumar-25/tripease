@@ -5,7 +5,7 @@
   <h2><%= listing.title %></h2>
   <div class="listing-card">
     <img
-      src="<%= listing.image || 'https://via.placeholder.com/800x450?text=No+Image' %>"
+      src="<%= listing.image.url || 'https://via.placeholder.com/800x450?text=No+Image' %>"
       alt="<%= listing.title %>"
     />
     <div class="card-body">

@@ -44,6 +44,7 @@ const renderEditForm = async (req, res) => {
 const addNewListing = async (req, res, next) => {
   console.log("request to create new listing");
   const listing = { ...req.body, owner: req.user.id };
+  listing.image = {url:req.file.path,filename:req.file.filename};
   
   console.log("image = ",req.file);
   console.log("url of uploaded file = ",req.file.path);
@@ -57,12 +58,21 @@ const addNewListing = async (req, res, next) => {
 const updateListing = async (req, res) => {
   const id = req.params.id;
   console.log("updating the listing for id ", id);
-
+  console.log(req.body);
+  
   const result = await Listing.findByIdAndUpdate(
     id,
     { ...req.body },
-    { runValidators: true, new: true }
+    { runValidators: true, new: true }  
   );
+
+  if(req.file){
+    result.image = {
+      url:req.file.path,
+      filename:req.file.filename
+    }
+    await result.save();
+  }
 
   console.log(result);
   req.flash("success", "Listing is updated successfully");

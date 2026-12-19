@@ -2,7 +2,7 @@
 import mongoose from "mongoose";
 import { Schema } from "mongoose";
 import Review from "./Reviews.js";
-import User from "./User.js"; 
+import User from "./User.js";
 const ListSchema = new mongoose.Schema({
   title: {
     type: String,
@@ -11,7 +11,10 @@ const ListSchema = new mongoose.Schema({
   desp: {
     type: String,
   },
-  image: String,
+  image: {
+    url: { type: String, },
+    filename: { type: String, },
+  },
   price: Number,
   Location: String,
   Country: String,

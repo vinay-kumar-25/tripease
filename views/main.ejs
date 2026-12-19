@@ -7,7 +7,7 @@
     <div class="grid">
       <% for(const listing of all) { %>
         <div class="card">
-            <img src="<%= listing.image && listing.image.trim() !== '' ? listing.image : 'https://imgs.search.brave.com/-pqqSlI0y9JzeCkPNg-iA78Qnoj7WRN5BHrhS9-_9yo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTU3/MTkwMTk0L3Bob3Rv/L2Rvcm1lci13aW5k/b3dzLmpwZz9zPTYx/Mng2MTImdz0wJms9/MjAmYz0xXzhJa2Jj/N3Z6VU9XMEptM2NZ/UjExQURmVEhYbWJs/eEVrblpRLURSaVU4/PQ' %>" 
+            <img src="<%= listing.image.url && listing.image.url.trim() !== '' ? listing.image.url : 'https://imgs.search.brave.com/-pqqSlI0y9JzeCkPNg-iA78Qnoj7WRN5BHrhS9-_9yo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTU3/MTkwMTk0L3Bob3Rv/L2Rvcm1lci13aW5k/b3dzLmpwZz9zPTYx/Mng2MTImdz0wJms9/MjAmYz0xXzhJa2Jj/N3Z6VU9XMEptM2NZ/UjExQURmVEhYbWJs/eEVrblpRLURSaVU4/PQ' %>" 
             alt="<%= listing.title %>">
             <div class="lower">
             <div class="card-body">

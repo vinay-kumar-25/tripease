@@ -18,7 +18,7 @@ router
 router
   .route("/:id")
   .get(wrapAsync(listingControllers.showListing)) // show single listing
-  .put(isLoggedIn, isOwner, wrapAsync(listingControllers.updateListing)) // update the listing in db
+  .put(isLoggedIn, isOwner,upload.single('image'),wrapAsync(listingControllers.updateListing)) // update the listing in db
   .delete(isLoggedIn, isOwner, wrapAsync(listingControllers.destroyListing)); // deleting the listing
 
 // Edit existing listing
