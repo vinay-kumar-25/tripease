@@ -168,3 +168,8 @@
     font-size: 1.6rem;
   }
 }
+
+#map { 
+  height: 400px;
+  border: 2px solid plum;
+}

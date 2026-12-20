@@ -12,8 +12,13 @@ const listings = [
     },
     price: 400000,
     Location: "Jaipur, Rajasthan",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [75.7873, 26.9124]
+    }
   },
+
   {
     title: "Modern Hill Cabin",
     desp: "Glass-walled cabin offering sunrise views over lush valleys.",
@@ -23,41 +28,61 @@ const listings = [
     },
     price: 220000,
     Location: "Mussoorie, Uttarakhand",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [78.0644, 30.4598]
+    }
   },
+
   {
     title: "Desert Oasis Villa",
     desp: "Luxury desert villa with infinity pool and starry night views.",
     image: {
-      url: "https://imgs.search.brave.com/zjv10utUFqIAz_U1baMMLDaT5cSiStJBhutfTSfBK1g/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTU1/NTk3NTc1L3Bob3Rv/L21hbnNpb24tZGVz/ZXJ0LXNvdXRo d2Vz dC12aWxsYS1hcmNo/aXRlY3R1cmUuanBn",
+      url: "https://imgs.search.brave.com/zjv10utUFqIAz_U1baMMLDaT5cSiStJBhutfTSfBK1g/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRpYS5nZXR0eWltYWdl/cy5jb20v",
       filename: "seed/desert-oasis-villa"
     },
     price: 350000,
     Location: "Jaisalmer, Rajasthan",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [70.9083, 26.9157]
+    }
   },
+
   {
     title: "Himalayan Retreat",
     desp: "A cozy wooden cottage with panoramic mountain views and a fireplace.",
     image: {
-      url: "https://imgs.search.brave.com/TCDT9d7G9taOnWC5XfFKeJ1ndL2ugHIMA0LlIilD9nw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9oaW1h/bGF5YW4tdHJhZGl0/aW9uYWwtaG91c2Ut/dHJhZGl0aW9uYWwt/aGltYWxheWFuLXdv/b2Rlbi1ob3VzZS1z/YW5rcmktcmFuZ2Ut/dXR0cmFraGFuZC1p/bmRpYS0xMjk0NzAy/OTAuanBn",
+      url: "https://imgs.search.brave.com/TCDT9d7G9taOnWC5XfFKeJ1ndL2ugHIMA0LlIilD9nw/rs:fit:500:0:1:0",
       filename: "seed/himalayan-retreat"
     },
     price: 250000,
     Location: "Manali, Himachal Pradesh",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [77.1892, 32.2396]
+    }
   },
+
   {
     title: "Lakeview Villa",
     desp: "Spacious villa overlooking the serene Naini Lake, ideal for family vacations.",
     image: {
-      url: "https://imgs.search.brave.com/JYBte7EjYr_-W93tSzkHtqLCbisIRrQFsMW7cocLadc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/cHJvZC53ZWJzaXRl/LWZpbGVzLmNvbS82/NjA1YTE2M2FkMWUx/Y2JjYmU0MzQxNmMv/NjYxODJlZWFiZDYzMDhhN2VjMzZiM2M0X0xha2UtVmlldy1W/aWxsYXMlMjAoMTcpLmpwZw",
+      url: "https://imgs.search.brave.com/JYBte7EjYr_-W93tSzkHtqLCbisIRrQFsMW7cocLadc",
       filename: "seed/lakeview-villa"
     },
     price: 320000,
     Location: "Nainital, Uttarakhand",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [79.4636, 29.3803]
+    }
   },
+
   {
     title: "Urban Luxe Apartment",
     desp: "Modern apartment with smart home features and skyline views.",
@@ -67,19 +92,29 @@ const listings = [
     },
     price: 150000,
     Location: "Bengaluru, Karnataka",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [77.5946, 12.9716]
+    }
   },
+
   {
     title: "Goan Beach House",
     desp: "Tropical beach house just 200m from the sea, with palm gardens.",
     image: {
-      url: "https://imgs.search.brave.com/XtAQBQk0hmG1pcfBIt20iYSOHDR7VsZyXFyW3Do-X8Y/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5lYXNlbXl0cmlw/LmNvbS9tZWRpYS9I/b3RlbC9TSEwtMjQw/MzIzMTk2NjYxNjU2/My9Db21tb24vQ29t/bW9uWHZJdE1HLmpwZw",
+      url: "https://imgs.search.brave.com/XtAQBQk0hmG1pcfBIt20iYSOHDR7VsZyXFyW3Do-X8Y",
       filename: "seed/goan-beach-house"
     },
     price: 180000,
     Location: "Goa",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [73.8278, 15.4909]
+    }
   },
+
   {
     title: "Houseboat Paradise",
     desp: "Traditional Kerala houseboat with elegant interiors, floating on backwaters.",
@@ -89,19 +124,29 @@ const listings = [
     },
     price: 200000,
     Location: "Alleppey, Kerala",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [76.3388, 9.4981]
+    }
   },
+
   {
     title: "Tea Garden Cottage",
     desp: "Charming cottage in the middle of tea estates, with colonial vibes.",
     image: {
-      url: "https://imgs.search.brave.com/mmqxxbfykW-f8kNy3nTAeykspdVBQyAiwMI2yrqkN6w/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzc2L2Qz/LzE3Lzc2ZDMxNzhl/OWZmMzdhMjk5NmFi/Mjk4MzBmNDVkZDQ2LmpwZw",
+      url: "https://imgs.search.brave.com/mmqxxbfykW-f8kNy3nTAeykspdVBQyAiwMI2yrqkN6w",
       filename: "seed/tea-garden-cottage"
     },
     price: 210000,
     Location: "Darjeeling, West Bengal",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [88.2636, 27.0410]
+    }
   },
+
   {
     title: "Skyline Penthouse",
     desp: "Penthouse suite with rooftop lounge, private bar, and city views.",
@@ -111,8 +156,13 @@ const listings = [
     },
     price: 500000,
     Location: "Mumbai, Maharashtra",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [72.8777, 19.0760]
+    }
   },
+
   {
     title: "Forest Hideaway",
     desp: "Eco-friendly home in dense forests, with natural wood interiors.",
@@ -122,18 +172,27 @@ const listings = [
     },
     price: 170000,
     Location: "Coorg, Karnataka",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [75.7382, 12.3375]
+    }
   },
+
   {
     title: "Riverside Bamboo House",
     desp: "Handcrafted bamboo home by the riverside, perfect for nature lovers.",
     image: {
-      url: "https://imgs.search.brave.com/jWFnzXWgJtLCRHRJhJVKfe72IGzCGPvPNivjLEC6X9A/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9iYW1i/b28taG91c2UtMTU3/OTU0NzUuanBn",
+      url: "https://imgs.search.brave.com/jWFnzXWgJtLCRHRJhJVKfe72IGzCGPvPNivjLEC6X9A",
       filename: "seed/riverside-bamboo-house"
     },
     price: 140000,
     Location: "Rishikesh, Uttarakhand",
-    Country: "India"
+    Country: "India",
+    geometry: {
+      type: "Point",
+      coordinates: [78.2676, 30.0869]
+    }
   }
 ];
 

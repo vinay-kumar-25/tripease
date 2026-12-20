@@ -12,14 +12,25 @@ const ListSchema = new mongoose.Schema({
     type: String,
   },
   image: {
-    url: { type: String, },
-    filename: { type: String, },
+    url: { type: String },
+    filename: { type: String },
   },
   price: Number,
   Location: String,
   Country: String,
   reviews: [{ type: Schema.Types.ObjectId, ref: "Review" }],
   owner: { type: Schema.Types.ObjectId, ref: "User" },
+  geometry: {
+    type: {
+      type: String,
+      enum: ["Point"],
+      required: true,
+    },
+    coordinates: {
+      type: [Number],
+      required: true,
+    },
+  },
 });
 
 ListSchema.post("findOneAndDelete", (doc) => {

@@ -1,6 +1,11 @@
 <% layout("layouts/boilerplate") -%> <% block('head').append(`
 <link rel="stylesheet" href="/css/show.css" />
-`) -%> <% let listing = result %>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.js"></script>
+`) -%>
+ <% 
+ let listing = result ;
+%>
 <div class="container">
   <h2><%= listing.title %></h2>
   <div class="listing-card">
@@ -76,6 +81,7 @@
 
   <% } %>
 
+  <% if(listing.reviews.length>0){ %>
   <div>
     <h2>Reviews</h2>
     <% for(let i in listing.reviews){ %>
@@ -103,4 +109,18 @@
     <br />
     <%}%>
   </div>
+  <% } %>
+  <h3>Where you will be ...</h3>
+  <div id="map"></div>
+ <script>
+
+    const maptoken = <%- JSON.stringify(maptoken) %>;
+
+    const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %>;
+
+    console.log(coordinates);
+</script>
+
+<script src="/js/map_util.js"></script></script>
+  <script src="/js/map_util.js"></script>
 </div>

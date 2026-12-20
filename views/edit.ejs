@@ -8,7 +8,11 @@
   
   <div class="house-image">
     <img
-      src="<%= listing.image.url || 'https://via.placeholder.com/800x450?text=No+Image' %>"
+      <% let tumbnail =listing.image.url.replace(
+    '/upload/',
+    '/upload/c_fill,w_300,h_200,q_auto,f_auto/'
+  ) %>
+      src="<%= tumbnail || 'https://via.placeholder.com/800x450?text=No+Image' %>"
       alt="<%= listing.title %>"
     />
   </div>

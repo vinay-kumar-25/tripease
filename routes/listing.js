@@ -4,8 +4,9 @@ import wrapAsync from "../utils/wrapAsync.js";
 import { isLoggedIn, isOwner, validateListing } from "../middleware.js";
 import listingControllers from "../Controllers/listing.js";
 import multer from "multer";
-import storage from "./cloudConfig.js";
+import storage from "../cloudConfig.js";
 const upload = multer({storage})
+
 
 // listing main page
 router.get("/", wrapAsync(listingControllers.index));
