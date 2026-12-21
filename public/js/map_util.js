@@ -1,6 +1,7 @@
 
 console.log(maptoken);
 console.log(coordinates);
+console.log(location,message)
     const map = new mapboxgl.Map({
         accessToken: maptoken,
         container: 'map',
@@ -15,3 +16,16 @@ console.log(coordinates);
     map.on('style.load', () => {
         map.setFog({}); // Set the default atmosphere style
     });
+
+     const el = document.createElement('div');
+el.className = 'marker'; 
+
+new mapboxgl.Marker(el)
+    .setLngLat(coordinates)
+    .setPopup(
+        new mapboxgl.Popup({ offset: 25 })
+            .setHTML(
+                `<h3>${listingLocation}</h3><p>${message}</p>`
+            )
+    )
+    .addTo(map);

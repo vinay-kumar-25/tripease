@@ -173,3 +173,23 @@
   height: 400px;
   border: 2px solid plum;
 }
+
+ .marker {
+      background-image: url('/pnglogo.png');
+      background-size: cover;
+      width: 20px;
+      height: 25px;
+      border-radius:0;
+      cursor: pointer;
+    }
+
+      .mapboxgl-popup {
+      max-width: 300px;
+      
+    }
+
+    .mapboxgl-popup-content {
+      text-align: center;
+      font-family: 'Open Sans', sans-serif;
+      color: black;
+    }
