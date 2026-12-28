@@ -10,6 +10,7 @@ const baseClient = mbxGeo({
 });
 
 const geoCodingClient = mbxGeocoding(baseClient);
+
 const index = async (req, res, next) => {
   let all = await Listing.find();
   res.render("main.ejs", { all, title: "TripEase" });
