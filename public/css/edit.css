@@ -1,115 +1,121 @@
-/* Glassmorphic Dark Container & Form */
 .container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  max-width: 1200px;
-  margin: 50px auto;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 30px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  width: min(1200px, calc(100% - 2rem));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 2rem auto;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 1px solid var(--te-border, #e5eaf2);
+  border-radius: var(--te-radius, 20px);
+  background: var(--te-surface, rgba(255, 255, 255, 0.9));
+  box-shadow: var(--te-shadow, 0 16px 40px rgba(34, 56, 88, 0.09));
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* Image Section */
 .house-image img {
+  display: block;
   width: 100%;
   height: 100%;
   min-height: 320px;
-  border-radius: 14px;
+  border: 1px solid var(--te-border, #e5eaf2);
+  border-radius: 15px;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: filter var(--te-transition, 180ms ease);
 }
 
 .house-image img:hover {
-  filter: brightness(1.05);
+  filter: saturate(1.05);
 }
 
-/* Form Section */
 .edit-form {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
 }
 
 .edit-form h3 {
-  font-size: 1.8rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-  color: #f4f4f5;
-  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  color: var(--te-text, #172033);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 
-/* Form Styling */
 .form-TripEase {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1rem;
 }
 
 .form-group {
   display: flex;
+  min-width: 0;
   flex-direction: column;
 }
 
 .form-group label {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #a1a1aa;
-  margin-bottom: 8px;
+  margin-bottom: 0.45rem;
+  color: var(--te-text-muted, #68758a);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .form-group input,
 .form-group textarea {
-  padding: 12px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 10px;
-  font-size: 1rem;
-  color: #f4f4f5;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--te-border-strong, #d3dce9);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--te-text, #172033);
   font-family: inherit;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--te-transition, 180ms ease), box-shadow var(--te-transition, 180ms ease);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #71717a;
+  color: var(--te-text-subtle, #8b96a8);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #10b981; /* Electric Emerald */
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
-  outline: none;
+  border-color: var(--te-accent, #3276d2);
+  box-shadow: 0 0 0 4px var(--te-accent-glow, rgba(50, 118, 210, 0.16));
 }
 
-textarea {
+.form-group textarea {
   resize: vertical;
 }
 
-/* Submit Button */
 .form-actions {
   display: flex;
   justify-content: flex-end;
+  margin-top: 0.4rem;
 }
 
+.form-actions .btn {
+  border-color: var(--te-accent, #3276d2);
+  background: var(--te-accent, #3276d2);
+  color: #fff;
+  box-shadow: 0 7px 16px var(--te-accent-glow, rgba(50, 118, 210, 0.16));
+}
 
+.form-actions .btn:hover {
+  border-color: var(--te-accent-dark, #245eb2);
+  background: var(--te-accent-dark, #245eb2);
+  color: #fff;
+}
 
-/* Responsive Design */
 @media (max-width: 992px) {
   .container {
     grid-template-columns: 1fr;
-    padding: 20px;
   }
 
   .house-image img {
     height: 280px;
-    margin-bottom: 20px;
+    min-height: 0;
   }
 }

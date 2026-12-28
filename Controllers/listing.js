@@ -5,18 +5,11 @@ import { configDotenv } from "dotenv";
 
 configDotenv();
 
-console.log("SDK:", typeof mbxGeo);
-console.log("TOKEN:", process.env.MAP_TOKEN);
-
 const baseClient = mbxGeo({
     accessToken: process.env.MAP_TOKEN
 });
 
 const geoCodingClient = mbxGeocoding(baseClient);
-
-console.log("Client:", (geoCodingClient));
-
-
 const index = async (req, res, next) => {
   let all = await Listing.find();
   res.render("main.ejs", { all, title: "TripEase" });

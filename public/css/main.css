@@ -1,30 +1,24 @@
 :root {
-  /* Dark Glass Theme Tokens */
-  --bg-dark: #09090b;
-  --bg-card: rgba(255, 255, 255, 0.04);
-  --bg-card-hover: rgba(255, 255, 255, 0.07);
-  
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glass-hover: rgba(255, 255, 255, 0.2);
-  
-  --text-main: #f4f4f5;
-  --text-muted: #a1a1aa;
-  
-  --accent-neon: #10b981; /* Electric Emerald */
-  --accent-neon-glow: rgba(16, 185, 129, 0.25);
-  --accent-neon-hover: #059669;
-  
-  --blur-glass: blur(16px);
+  --bg-dark: #f7f9fc;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-hover: #ffffff;
+  --border-glass: #e5eaf2;
+  --border-glass-hover: #c9d9ed;
+  --text-main: #172033;
+  --text-muted: #68758a;
+  --accent-neon: #3276d2;
+  --accent-neon-glow: rgba(50, 118, 210, 0.16);
+  --accent-neon-hover: #245eb2;
+  --blur-glass: blur(14px);
   --radius-card: 20px;
   --radius-img: 14px;
-  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 180ms ease;
 }
 
-/* Global Reset & Base */
 body {
   background-color: var(--bg-dark);
   color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .container {
@@ -33,58 +27,55 @@ body {
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 h2 {
-  font-size: 26px;
-  margin-bottom: 25px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
   color: var(--text-main);
+  font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 
-/* Responsive Grid Layout */
 .grid {
-  width: 100%;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
-/* Glassmorphic Card Design */
 .card {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  cursor: pointer;
-  padding: 0.9rem;
-  background: var(--bg-card);
-  backdrop-filter: var(--blur-glass);
-  -webkit-backdrop-filter: var(--blur-glass);
+  padding: 0.85rem;
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-card);
-  transition: var(--transition-smooth);
+  background: var(--bg-card);
+  box-shadow: 0 8px 24px rgba(34, 56, 88, 0.055);
+  cursor: pointer;
+  transition: transform var(--transition-smooth), background var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  background: var(--bg-card-hover);
+  transform: translateY(-5px);
   border-color: var(--border-glass-hover);
-  box-shadow: 0 12px 32px -8px var(--accent-neon-glow);
+  background: var(--bg-card-hover);
+  box-shadow: 0 18px 34px rgba(34, 56, 88, 0.12);
 }
 
 .card img {
   width: 100%;
   height: 220px;
-  object-fit: cover;
   border-radius: var(--radius-img);
-  transition: var(--transition-smooth);
+  object-fit: cover;
+  transition: filter var(--transition-smooth);
 }
 
 .card:hover img {
-  filter: brightness(1.05);
+  filter: saturate(1.04);
 }
 
 .card-body {
@@ -95,66 +86,62 @@ h2 {
 
 .card-body h3 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
   color: var(--text-main);
-  letter-spacing: -0.01em;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
 }
 
 .location {
-  font-size: 14px;
   color: var(--text-muted);
+  font-size: 0.88rem;
 }
 
 .tags {
-  font-size: 13px;
-  color: #71717a;
+  color: #78869a;
+  font-size: 0.82rem;
 }
 
 .price {
-  font-weight: 600;
   margin-top: 6px;
-  font-size: 15px;
   color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 650;
 }
 
 .price span {
   color: var(--accent-neon);
-  text-shadow: 0 0 12px var(--accent-neon-glow);
 }
 
-/* Action Button */
 .arowbtn {
   display: flex;
-  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
   align-items: center;
-  background: var(--accent-neon);
-  border: none;
-  height: 2.75rem;
-  width: 2.75rem;
-  font-weight: 700;
+  justify-content: center;
+  border: 0;
   border-radius: 50%;
-  color: #000000;
-  font-size: 1.25rem;
+  background: var(--accent-neon);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: var(--transition-smooth);
-  box-shadow: 0 0 15px var(--accent-neon-glow);
+  box-shadow: 0 6px 14px var(--accent-neon-glow);
+  transition: transform var(--transition-smooth), background var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
 .arowbtn:hover {
-  background: var(--text-main);
-  color: #000000;
-  transform: scale(1.08) rotate(-10deg);
-  box-shadow: 0 0 22px rgba(255, 255, 255, 0.4);
+  transform: scale(1.06);
+  background: var(--accent-neon-hover);
+  box-shadow: 0 9px 18px var(--accent-neon-glow);
 }
 
 .lower {
   display: flex;
-  justify-content: space-between;
   align-items: flex-end;
+  justify-content: space-between;
 }
 
-/* Breakpoints */
 @media (max-width: 1100px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

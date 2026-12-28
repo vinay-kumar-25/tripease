@@ -6,6 +6,11 @@ import { fileURLToPath } from "url";
 import methodOverride from "method-override";
 import ejsMate from "ejs-mate";
 import ExpressError from "./utils/ExpressError.js";
+import { configDotenv } from "dotenv";
+configDotenv();
+import MongoStore from "connect-mongo";
+
+
 
 import session from "express-session";
 import flash from "connect-flash";
@@ -20,7 +25,17 @@ import users from "./routes/user.js";
 
 const app = express();
 const port = 5050;
+
+const store = MongoStore.create({
+  mongoUrl:process.env.MONGO_URL,
+  crypto:{
+    secret:process.env.MONGO_SESSION_SECRET
+  },
+  touchAfter: 24 * 3600 // in seconds 
+})
+
 const sessionOptions = {
+  store:store,
   secret: "keyboard cat",
   resave: false,
   saveUninitialized: false,
@@ -33,6 +48,14 @@ const sessionOptions = {
 
 app.use(session(sessionOptions));
 app.use(flash());
+
+store.on("connected", () => {
+    console.log("MongoDB session store connected");
+});
+
+store.on("error", (err) => {
+    console.log("Session store error:", err);
+});
 
 app.use(passport.initialize());
 app.use(passport.session());
@@ -62,7 +85,7 @@ app.use(methodOverride("_method"));
 
 //  mongoose connect
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/TripEase");
+  await mongoose.connect(process.env.MONGO_URL);
 }
 
 main()
@@ -111,6 +134,7 @@ app.all("/{*splat}", (req, res, next) => {
 });
 
 app.use((err, req, res, next) => {
+   
   let { statusCode = 500, message = "Something went wrong" } = err;
   console.log(err);
 

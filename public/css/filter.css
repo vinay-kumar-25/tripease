@@ -1,0 +1,59 @@
+
+.filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    padding: 10px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}   
+
+.filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 48px;
+    padding-bottom: 8px;
+    color: #717171;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.filter input {
+    display: none;
+}
+
+.filter i {
+    font-size: 16px;
+}
+
+.filter:hover {
+    color: #222;
+    border-bottom-color: #dddddd;
+}
+
+.filter:has(input:checked) {
+    color: #222;
+    border-bottom-color: #222;
+}
+
+.filter:has(input:checked) span {
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .filters {
+        gap: 25px;
+    }
+}

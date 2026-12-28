@@ -30,6 +30,22 @@ const ListSchema = new mongoose.Schema({
       type: [Number],
       required: true,
     },
+    filters: {
+      type: [String],
+      enum: [
+        "trending",
+        "rooms",
+        "mountains",
+        "beaches",
+        "cabins",
+        "amazing",
+        "pools",
+        "camping",
+        "farms",
+        "arctic",
+        "boats",
+      ],
+    },
   },
 });
 
